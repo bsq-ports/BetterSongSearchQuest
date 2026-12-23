@@ -1,7 +1,7 @@
 #pragma once
 
 #include "assets.hpp"
-#include "bsml/shared/BSML.hpp"
+#include "bsml/BSML.hpp"
 #include "HMUI/TableView.hpp"
 #include "HMUI/Touchable.hpp"
 #include "TMPro/TextMeshProUGUI.hpp"

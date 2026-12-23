@@ -1,10 +1,10 @@
 #include "UI/Modals/MultiDL.hpp"
 
 #include "assets.hpp"
-#include "bsml/shared/BSML.hpp"
+#include "bsml/BSML.hpp"
 #include "DataHolder.hpp"
 #include "logging.hpp"
-#include "songcore/shared/SongCore.hpp"
+#include "songcore/SongCore.hpp"
 #include "System/Tuple_2.hpp"
 #include "UI/FlowCoordinators/BetterSongSearchFlowCoordinator.hpp"
 #include "Util/CurrentTimeMs.hpp"

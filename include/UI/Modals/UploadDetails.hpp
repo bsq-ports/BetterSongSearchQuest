@@ -1,21 +1,21 @@
 #pragma once
 
-#include "bsml/shared/macros.hpp"
-#include "bsml/shared/BSML.hpp"
+#include "bsml/macros.hpp"
+#include "bsml/BSML.hpp"
 #include "TMPro/TextMeshProUGUI.hpp"
 #include "HMUI/ModalView.hpp"
 #include "HMUI/ImageView.hpp"
 #include "HMUI/TextPageScrollView.hpp"
-#include "bsml/shared/BSML/Components/Settings/SliderSetting.hpp"
-#include "bsml/shared/BSML/Components/ModalView.hpp"
-#include "bsml/shared/BSML/ViewControllers/HotReloadViewController.hpp"
-#include "custom-types/shared/coroutine.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "bsml/BSML/Components/Settings/SliderSetting.hpp"
+#include "bsml/BSML/Components/ModalView.hpp"
+#include "bsml/BSML/ViewControllers/HotReloadViewController.hpp"
+#include "custom-types/coroutine.hpp"
+#include "custom-types/macros.hpp"
 #include "UnityEngine/MonoBehaviour.hpp"
 #include "Util/RatelimitCoroutine.hpp"
-#include "song-details/shared/Data/Song.hpp"
-#include "song-details/shared/Data/SongDifficulty.hpp"
-#include "song-details/shared/Data/MapCharacteristic.hpp"
+#include "song-details/Data/Song.hpp"
+#include "song-details/Data/SongDifficulty.hpp"
+#include "song-details/Data/MapCharacteristic.hpp"
 
 DECLARE_CLASS_CODEGEN(BetterSongSearch::UI::Modals, UploadDetails, UnityEngine::MonoBehaviour) {
     DECLARE_INSTANCE_METHOD(void, OnEnable);

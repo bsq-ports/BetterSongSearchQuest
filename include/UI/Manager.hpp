@@ -1,8 +1,8 @@
 #pragma once
 
-#include "beatsaber-hook/shared/safeptr.hpp"
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/Helpers/creation.hpp"
+#include "beatsaber-hook/safeptr.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/Helpers/creation.hpp"
 #include "HMUI/FlowCoordinator.hpp"
 #include "HMUI/NoTransitionsButton.hpp"
 #include "HMUI/ViewController.hpp"

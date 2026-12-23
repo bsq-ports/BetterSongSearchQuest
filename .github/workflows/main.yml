@@ -3,7 +3,6 @@ name: NDK build
 env:
   module_id: BetterSongSearch
   qmodName: BetterSongSearch
-  cache-name: BSS_cache
 
 on:
   push:
@@ -24,24 +23,26 @@ jobs:
 
     - uses: seanmiddleditch/gha-setup-ninja@v3
 
-    - name: Get QPM
-      uses: Fernthedev/qpm-action@v1
+    - name: Setup QPM2
+      uses: Fernthedev/qpm-action@v2
       with:
         resolve_ndk: true
-        #required
         workflow_token: ${{secrets.GITHUB_TOKEN}}
-        restore: true # will run restore on download
-        cache: true #will cache dependencies
+        restore: true
+        cache: true
 
-    - name: Build
+    - name: Build and verify QMOD
       run: |
-        cd ${GITHUB_WORKSPACE}
-        pwsh -Command ./build.ps1 -release
-        qpm qmod build
-
-    - name: Create Qmod
-      run: |
-        pwsh -Command ./createqmod.ps1 ${{env.qmodName}} -release
+        qpm2 s qmod
+        unzip -p "$qmodName.qmod" "lib$module_id.so" | cmp - "build/lib$module_id.so"
+        unzip -p "$qmodName.qmod" mod.json | jq -e --slurpfile qpm qpm2.json --slurpfile template mod.template.json '
+          .packageId == "com.beatgames.beatsaber" and
+          .packageVersion == "1.47.0_38915" and
+          .ai == $template[0].ai and .funding == $template[0].funding and
+          .id == $qpm[0].id and .version == $qpm[0].version and
+          .lateModFiles == ["lib" + $qpm[0].id + ".so"] and
+          ([.dependencies[] | select(.required and (.downloadIfMissing | startswith("https://"))) | {key: .id, value: .version}] | from_entries) ==
+          ($qpm[0].dependencies | with_entries(select(.value.qmod == "required") | .value = .value.versionRange))'
 
     - name: Get Library Name
       id: libname

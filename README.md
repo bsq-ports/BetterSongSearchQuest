@@ -17,6 +17,16 @@ Searching, downloading and playing songs, now with 100% less annoying!
 - If downloads fail for some reason they are retried
 
 
+## Build
+
+Run the following from the repository root with QPM2, CMake, Ninja, and PowerShell 7 installed. The first build downloads the pinned RapidjsonMacros headers.
+
+```sh
+qpm2 ndk resolve -d
+qpm2 restore
+qpm2 s qmod
+```
+
 ## Credits
 
 * [FrozenAlex](https://github.com/FrozenAlex) - rewrote most of the project

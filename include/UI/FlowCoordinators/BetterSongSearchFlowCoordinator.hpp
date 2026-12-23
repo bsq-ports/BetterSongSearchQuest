@@ -2,7 +2,7 @@
 
 #include "HMUI/ViewController.hpp"
 #include "HMUI/FlowCoordinator.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/macros.hpp"
 
 #include "UI/ViewControllers/SongList.hpp"
 #include "UI/ViewControllers/FilterView.hpp"

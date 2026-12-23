@@ -3,7 +3,6 @@ name: Publish release artifacts
 env:
   module_id: BetterSongSearch
   qmodName: BetterSongSearch
-  cache-name: BSS_release_cache
 
 on:
   push:
@@ -16,7 +15,7 @@ permissions:
 jobs:
   publish:
     runs-on: ubuntu-latest
-    
+
     steps:
     - name: Get Mod and game version from tag name
       id: modversion
@@ -26,7 +25,7 @@ jobs:
         echo "VERSION=$TEMP" >> $GITHUB_ENV
         TEMP=$(echo "$GITHUB_REF_NAME" | grep -Po "(?<=bs-)[.\d_]*")
         echo "BS_VERSION=$TEMP" >> $GITHUB_ENV
-        
+
 
     - uses: actions/checkout@v4
       name: Checkout
@@ -36,28 +35,30 @@ jobs:
 
     - uses: seanmiddleditch/gha-setup-ninja@v5
 
-    - name: Get QPM
-      uses: Fernthedev/qpm-action@v1
+    - name: Setup QPM2
+      uses: Fernthedev/qpm-action@v2
       with:
         resolve_ndk: true
-        #required
         workflow_token: ${{secrets.GITHUB_TOKEN}}
-        restore: true # will run restore on download
-        cache: true #will cache dependencies
-    
+        restore: true
+        cache: true
+
     - name: QPM Edit Version
       run: |
-        qpm package edit --version "${{ env.VERSION }}"
-    
-    - name: Build
-      run: |
-        cd ${GITHUB_WORKSPACE}
-        pwsh -Command ./build.ps1 -release
-        qpm qmod build
+        qpm2 package edit --version "${{ env.VERSION }}"
 
-    - name: Create Qmod
+    - name: Build and verify QMOD
       run: |
-        pwsh -Command ./createqmod.ps1 ${{env.qmodName}} -release
+        qpm2 s qmod
+        unzip -p "$qmodName.qmod" "lib$module_id.so" | cmp - "build/lib$module_id.so"
+        unzip -p "$qmodName.qmod" mod.json | jq -e --slurpfile qpm qpm2.json --slurpfile template mod.template.json '
+          .packageId == "com.beatgames.beatsaber" and
+          .packageVersion == "1.47.0_38915" and
+          .ai == $template[0].ai and .funding == $template[0].funding and
+          .id == $qpm[0].id and .version == $qpm[0].version and
+          .lateModFiles == ["lib" + $qpm[0].id + ".so"] and
+          ([.dependencies[] | select(.required and (.downloadIfMissing | startswith("https://"))) | {key: .id, value: .version}] | from_entries) ==
+          ($qpm[0].dependencies | with_entries(select(.value.qmod == "required") | .value = .value.versionRange))'
 
     - name: Get Library Name and Build ID
       id: libname
@@ -70,7 +71,7 @@ jobs:
 
     - name: Rename debug file
       run: mv "./build/debug/${{ env.LIBNAME }}" "./build/debug/debug_${{ env.LIBNAME }}"
-        
+
     - name: Calculate SHA-256 of the qmod file
       id: qmodsha
       run: |
@@ -87,7 +88,7 @@ jobs:
           ---
 
           ### Build info
-          
+
           SHA-256: ${{ env.QMOD_SHA }}
           Build ID: ${{ env.BUILD_ID }}
         files: |

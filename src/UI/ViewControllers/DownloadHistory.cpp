@@ -1,21 +1,21 @@
 #include "UI/ViewControllers/DownloadHistory.hpp"
 
 #include "assets.hpp"
-#include "beatsaverplusplus/shared/BeatSaver.hpp"
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
-#include "bsml/shared/BSML/SharedCoroutineStarter.hpp"
-#include "bsml/shared/Helpers/getters.hpp"
+#include "beatsaverplusplus/BeatSaver.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/BSML/MainThreadScheduler.hpp"
+#include "bsml/BSML/SharedCoroutineStarter.hpp"
+#include "bsml/Helpers/getters.hpp"
 #include "GlobalNamespace/LevelCollectionTableView.hpp"
 #include "HMUI/TableView.hpp"
 #include "logging.hpp"
-#include "songcore/shared/SongCore.hpp"
+#include "songcore/SongCore.hpp"
 #include "UI/FlowCoordinators/BetterSongSearchFlowCoordinator.hpp"
 #include "UI/ViewControllers/DownloadListTableData.hpp"
 #include "UnityEngine/Resources.hpp"
 #include "Util/CurrentTimeMs.hpp"
 #include "Util/TextUtil.hpp"
-#include "web-utils/shared/WebUtils.hpp"
+#include "web-utils/WebUtils.hpp"
 
 using namespace BetterSongSearch::UI;
 using namespace BetterSongSearch::Util;

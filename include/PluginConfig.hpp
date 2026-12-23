@@ -3,11 +3,11 @@
 #include <string>
 #include <unordered_map>
 
-#include "config-utils/shared/config-utils.hpp"
-#include "song-details/shared/Data/MapCharacteristic.hpp"
-#include "song-details/shared/Data/MapDifficulty.hpp"
-#include "song-details/shared/Data/RankedStates.hpp"
-#include "song-details/shared/Data/SongDifficulty.hpp"
+#include "config-utils/config-utils.hpp"
+#include "song-details/Data/MapCharacteristic.hpp"
+#include "song-details/Data/MapDifficulty.hpp"
+#include "song-details/Data/RankedStates.hpp"
+#include "song-details/Data/SongDifficulty.hpp"
 
 static inline float const SONG_LENGTH_FILTER_MAX = 15.0f;
 static inline float const STAR_FILTER_MAX = 18.0f;

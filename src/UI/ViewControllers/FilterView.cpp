@@ -1,14 +1,15 @@
 #include "UI/ViewControllers/FilterView.hpp"
 
 #include <fmt/chrono.h>
+#include <ctime>
 
 #include <UnityEngine/Resources.hpp>
 
 #include "assets.hpp"
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/BSML/Components/Backgroundable.hpp"
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
-#include "bsml/shared/BSML/SharedCoroutineStarter.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/BSML/Components/Backgroundable.hpp"
+#include "bsml/BSML/MainThreadScheduler.hpp"
+#include "bsml/BSML/SharedCoroutineStarter.hpp"
 #include "DataHolder.hpp"
 #include "DateUtils.hpp"
 #include "Formatters.hpp"
@@ -165,7 +166,10 @@ void ViewControllers::FilterViewController::PostParse() {
     // Apply formatter functions Manually cause Red did not implement parsing for them in bsml
     std::function<StringW(float monthsSinceFirstUpload)> DateTimeToStr = [](float monthsSinceFirstUpload) {
         auto val = BetterSongSearch::GetTimepointAfterMonths(BEATSAVER_EPOCH, monthsSinceFirstUpload);
-        return fmt::format("{:%b:%Y}", fmt::localtime(std::chrono::system_clock::to_time_t(val)));
+        const auto timestamp = std::chrono::system_clock::to_time_t(val);
+        std::tm local{};
+        if (!localtime_r(&timestamp, &local)) return std::string{};
+        return fmt::format("{:%b:%Y}", local);
     };
 
     // Update the value and set the formatter

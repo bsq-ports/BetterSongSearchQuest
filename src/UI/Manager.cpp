@@ -1,6 +1,6 @@
 #include "UI/Manager.hpp"
 
-#include <bsml/shared/Helpers/getters.hpp>
+#include <bsml/Helpers/getters.hpp>
 
 #include "DataHolder.hpp"
 #include "GlobalNamespace/MenuTransitionsHelper.hpp"

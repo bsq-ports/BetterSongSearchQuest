@@ -8,14 +8,14 @@
 #include <unordered_map>
 #include <vector>
 
-#include "beatsaber-hook/shared/callback.hpp"
+#include "beatsaber-hook/callback.hpp"
 #include "FilterOptions.hpp"
 #include "GlobalNamespace/PlayerData.hpp"
 #include "GlobalNamespace/PlayerDataModel.hpp"
-#include "song-details/shared/Data/MapCharacteristic.hpp"
-#include "song-details/shared/Data/Song.hpp"
-#include "song-details/shared/Data/SongDifficulty.hpp"
-#include "song-details/shared/SongDetails.hpp"
+#include "song-details/Data/MapCharacteristic.hpp"
+#include "song-details/Data/Song.hpp"
+#include "song-details/Data/SongDifficulty.hpp"
+#include "song-details/SongDetails.hpp"
 #include "Util/SongScores.hpp"
 
 /*

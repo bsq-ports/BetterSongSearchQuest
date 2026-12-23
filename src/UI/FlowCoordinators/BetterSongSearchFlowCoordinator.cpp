@@ -1,7 +1,7 @@
 #include "UI/FlowCoordinators/BetterSongSearchFlowCoordinator.hpp"
 
-#include <bsml/shared/Helpers/creation.hpp>
-#include <bsml/shared/Helpers/getters.hpp>
+#include <bsml/Helpers/creation.hpp>
+#include <bsml/Helpers/getters.hpp>
 #include <UnityEngine/Resources.hpp>
 
 #include "GlobalNamespace/SongPreviewPlayer.hpp"

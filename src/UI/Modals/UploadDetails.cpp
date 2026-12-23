@@ -2,10 +2,10 @@
 
 #include "assets.hpp"
 #include "BeatSaverRegionManager.hpp"
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/BSML/MainThreadScheduler.hpp"
 #include "PluginConfig.hpp"
-#include "songcore/shared/SongCore.hpp"
+#include "songcore/SongCore.hpp"
 #include "UI/FlowCoordinators/BetterSongSearchFlowCoordinator.hpp"
 #include "UnityEngine/Application.hpp"
 #include "UnityEngine/GUIUtility.hpp"
@@ -44,7 +44,7 @@ void Modals::UploadDetails::CloseModal() {
 
 void Modals::UploadDetails::OpenBeatSaver() {
     try {
-        UnityEngine::Application::OpenURL(StringW("https://beatsaver.com/maps/" + selectedSongKey->get_text()));
+        UnityEngine::Application::OpenURL(StringW(std::string("https://beatsaver.com/maps/") + static_cast<std::string>(selectedSongKey->get_text())));
     } catch (...) {
         ERROR("Failed to OpenBeatSaver");
     }
@@ -52,7 +52,7 @@ void Modals::UploadDetails::OpenBeatSaver() {
 
 void Modals::UploadDetails::OpenMapPreview() {
     try {
-        UnityEngine::Application::OpenURL(StringW("https://allpoland.github.io/ArcViewer/?id=" + selectedSongKey->get_text()));
+        UnityEngine::Application::OpenURL(StringW(std::string("https://allpoland.github.io/ArcViewer/?id=") + static_cast<std::string>(selectedSongKey->get_text())));
     } catch (...) {
         ERROR("Failed to open map preview");
     }
