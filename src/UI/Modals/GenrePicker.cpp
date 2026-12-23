@@ -1,8 +1,8 @@
 #include "UI/Modals/GenrePicker.hpp"
 
 #include "assets.hpp"
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/Helpers/getters.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/Helpers/getters.hpp"
 #include "DataHolder.hpp"
 #include "FilterOptions.hpp"
 #include "GlobalNamespace/LevelCollectionTableView.hpp"

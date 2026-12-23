@@ -4,7 +4,7 @@
 
 #include "logging.hpp"
 #include "uri.hh"
-#include "web-utils/shared/WebUtils.hpp"
+#include "web-utils/WebUtils.hpp"
 
 class BeatSaverRegionManager {
    public:

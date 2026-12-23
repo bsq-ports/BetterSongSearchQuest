@@ -1,11 +1,11 @@
 #pragma once
 
-#include "bsml/shared/BSML.hpp"
-#include "bsml/shared/BSML/Components/Settings/SliderSetting.hpp"
-#include "bsml/shared/BSML/Components/Settings/StringSetting.hpp"
-#include "bsml/shared/macros.hpp"
-#include "custom-types/shared/coroutine.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "bsml/BSML.hpp"
+#include "bsml/BSML/Components/Settings/SliderSetting.hpp"
+#include "bsml/BSML/Components/Settings/StringSetting.hpp"
+#include "bsml/macros.hpp"
+#include "custom-types/coroutine.hpp"
+#include "custom-types/macros.hpp"
 #include "HMUI/VerticalScrollIndicator.hpp"
 #include "System/Action.hpp"
 #include "System/Collections/IEnumerator.hpp"

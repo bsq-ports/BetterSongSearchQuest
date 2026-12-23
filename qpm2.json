@@ -1,0 +1,97 @@
+{
+  "configVersion": "2.0.0",
+  "id": "BetterSongSearch",
+  "version": "2.3.4",
+  "additionalData": {
+    "url": "https://github.com/bsq-ports/BetterSongSearchQuest"
+  },
+  "workspace": {
+    "ndk": "^30.0.16248370",
+    "toolchainOut": "toolchain.json",
+    "cmake": true,
+    "outBinaries": [
+      "build/libBetterSongSearch.so"
+    ],
+    "scripts": {
+      "build": [
+        "cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -S . -B build",
+        "cmake --build build --parallel 6"
+      ],
+      "qmod": [
+        "pwsh ./createqmod.ps1 BetterSongSearch -release"
+      ]
+    }
+  },
+  "sharedDirectory": "shared",
+  "dependenciesDirectory": "extern",
+  "dependencies": {
+    "beatsaber-hook": {
+      "versionRange": "^10.0.0",
+      "qmod": "required"
+    },
+    "beatsaverplusplus": {
+      "versionRange": "^0.3.0",
+      "qmod": "required"
+    },
+    "bs-cordl": {
+      "versionRange": "^4700.0.0",
+      "qmod": "none"
+    },
+    "bsml": {
+      "versionRange": "^0.7.0",
+      "qmod": "required"
+    },
+    "custom-types": {
+      "versionRange": "^1.1.0",
+      "qmod": "required"
+    },
+    "fmt": {
+      "versionRange": "^12.2.1",
+      "qmod": "none"
+    },
+    "paper2_scotland2": {
+      "versionRange": "^4.8.1",
+      "qmod": "required"
+    },
+    "reflectcpp": {
+      "versionRange": "^0.27.1",
+      "qmod": "required"
+    },
+    "song-details": {
+      "versionRange": "^2.0.0",
+      "qmod": "required"
+    },
+    "songcore": {
+      "versionRange": "^1.4.0",
+      "qmod": "required"
+    },
+    "web-utils": {
+      "versionRange": "^1.0.0",
+      "qmod": "required"
+    },
+    "flamingo": {
+      "versionRange": "^1.3.3",
+      "qmod": "required"
+    }
+  },
+  "devDependencies": {
+    "scotland2": {
+      "versionRange": "^0.1.10",
+      "qmod": "none"
+    },
+    "config-utils": {
+      "versionRange": "^3.2.0",
+      "qmod": "none"
+    }
+  },
+  "qmod": {
+    "id": "BetterSongSearch",
+    "template": "mod.template.json",
+    "output": "BetterSongSearch.qmod",
+    "searchDirs": [
+      "./build",
+      "./extern/libs"
+    ],
+    "includeFiles": []
+  }
+}

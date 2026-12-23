@@ -1,13 +1,14 @@
 #include "UI/ViewControllers/SongListCell.hpp"
 
 #include <fmt/chrono.h>
+#include <ctime>
 #include <fmt/core.h>
 
 #include "DataHolder.hpp"
 #include "logging.hpp"
 #include "PluginConfig.hpp"
-#include "song-details/shared/Data/MapCharacteristic.hpp"
-#include "songcore/shared/SongLoader/RuntimeSongLoader.hpp"
+#include "song-details/Data/MapCharacteristic.hpp"
+#include "songcore/SongLoader/RuntimeSongLoader.hpp"
 #include "UI/FlowCoordinators/BetterSongSearchFlowCoordinator.hpp"
 #include "UnityEngine/Color.hpp"
 #include "Util/SongUtil.hpp"
@@ -99,7 +100,9 @@ namespace BetterSongSearch::UI::ViewControllers {
         this->songLengthAndRating->set_text(fmt::format(
             "Length: {:%M:%S} Upvotes: {}, Downvotes: {}", std::chrono::seconds(entry->songDurationSeconds), entry->upvotes, entry->downvotes
         ));
-        this->uploadDateFormatted->set_text(fmt::format("{:%d. %b %Y}", fmt::localtime(entry->uploadTimeUnix)));
+        const std::time_t uploaded = entry->uploadTimeUnix;
+        std::tm local{};
+        this->uploadDateFormatted->set_text(localtime_r(&uploaded, &local) ? fmt::format("{:%d. %b %Y}", local) : std::string{});
         bool isDownloaded = fcInstance->DownloadHistoryViewController->CheckIsDownloaded(entry->hash());
 
         // Song name color

@@ -1,16 +1,16 @@
 {
   "_QPVersion": "1.1.0",
-  "name": "${mod_name}",
+  "name": "BetterSongSearch",
   "id": "${mod_id}",
   "modloader": "Scotland2",
   "author": "FrozenAlex, FernTheDev, FutureMapper, and Christoffyw",
   "version": "${version}",
   "description": "Search and download songs with a lot of filtering and sorting options and without frustration!",
-  "packageVersion": "1.45.3_30054",
+  "packageVersion": "1.47.0_38915",
   "dependencies": [],
   "modFiles": [],
   "lateModFiles": [
-    "${binary}"
+    "libBetterSongSearch.so"
   ],
   "libraryFiles": [],
   "fileCopies": [],
@@ -19,5 +19,6 @@
   "ai": "assisted",
   "funding": [
     "https://ko-fi.com/frozenalex"
-  ]
+  ],
+  "packageId": "com.beatgames.beatsaber"
 }

@@ -1,7 +1,7 @@
 #pragma once
 
-#include "custom-types/shared/coroutine.hpp"
-#include "custom-types/shared/macros.hpp"
+#include "custom-types/coroutine.hpp"
+#include "custom-types/macros.hpp"
 #include "UnityEngine/WaitForSeconds.hpp"
 
 namespace BetterSongSearch::Util {

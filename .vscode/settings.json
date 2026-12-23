@@ -150,11 +150,11 @@
   "files.trimTrailingWhitespace": true,
   "json.schemas": [
     {
-      "fileMatch": ["/qpm.json"],
+      "fileMatch": ["/qpm2.json"],
       "url": "https://raw.githubusercontent.com/QuestPackageManager/QPM.Package/refs/heads/main/qpm.schema.json"
     },
     {
-      "fileMatch": ["/qpm.shared.json"],
+      "fileMatch": ["/qpm2.shared.json"],
       "url": "https://raw.githubusercontent.com/QuestPackageManager/QPM.Package/refs/heads/main/qpm.shared.schema.json"
     }
   ]

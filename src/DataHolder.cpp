@@ -6,15 +6,15 @@
 #include <thread>
 #include <utility>
 
-#include "beatsaber-hook/shared/threading.hpp"
-#include "bsml/shared/BSML/MainThreadScheduler.hpp"
+#include "beatsaber-hook/threading.hpp"
+#include "bsml/BSML/MainThreadScheduler.hpp"
 #include "GlobalNamespace/PlayerData.hpp"
 #include "GlobalNamespace/PlayerDataModel.hpp"
 #include "GlobalNamespace/PlayerLevelStatsData.hpp"
 #include "logging.hpp"
-#include "song-details/shared/Data/Song.hpp"
-#include "song-details/shared/Data/SongDifficulty.hpp"
-#include "song-details/shared/SongDetails.hpp"
+#include "song-details/Data/Song.hpp"
+#include "song-details/Data/SongDifficulty.hpp"
+#include "song-details/SongDetails.hpp"
 #include "System/Collections/Generic/Dictionary_2.hpp"
 #include "Util/CurrentTimeMs.hpp"
 #include "Util/SearchTextCache.hpp"

@@ -12,6 +12,7 @@ Param(
     [Switch] $help
 )
 
+$ErrorActionPreference = "Stop"
 if ($help -eq $true) {
     Write-Output "`"BuildQmod <qmodName>`" - Copiles your mod into a `".so`" or a `".a`" library"
     Write-Output "`n-- Parameters --`n"
@@ -36,69 +37,31 @@ if ($LASTEXITCODE -ne 0) {
     exit $LASTEXITCODE
 }
 
-& qpm qmod manifest
+& qpm2 qmod manifest
 
 if ($LASTEXITCODE -ne 0) {
     Write-Output "Failed to generate mod.json, exiting..."
     exit $LASTEXITCODE
 }
 
-Write-Output "Creating qmod from mod.json"
-
-$schemaUrl = "https://raw.githubusercontent.com/Lauriethefish/QuestPatcher.QMod/main/QuestPatcher.QMod/Resources/qmod.schema.json"
-Invoke-WebRequest $schemaUrl -OutFile ./mod.schema.json
-
-$mod = "./mod.json"
-$schema = "./mod.schema.json"
-$modJsonRaw = Get-Content $mod -Raw
-$modJson = $modJsonRaw | ConvertFrom-Json
-$modSchemaRaw = Get-Content $schema -Raw
-
-Remove-Item ./mod.schema.json
+# QPM2 currently discards these extension fields when serializing a manifest.
+$template = Get-Content ./mod.template.json -Raw | ConvertFrom-Json -AsHashtable
+$manifest = Get-Content ./mod.json -Raw | ConvertFrom-Json -AsHashtable
+foreach ($field in 'ai', 'funding') {
+    $manifest[$field] = $template[$field]
+}
+$modJsonRaw = $manifest | ConvertTo-Json -Depth 20
+$modJsonRaw | Set-Content ./mod.json -Encoding utf8NoBOM
 
 Write-Output "Validating mod.json..."
-if (!($modJsonRaw | Test-Json -Schema $modSchemaRaw)) {
-    exit
+$schemaUrl = "https://raw.githubusercontent.com/Lauriethefish/QuestPatcher.QMod/main/QuestPatcher.QMod/Resources/qmod.schema.json"
+if (!($modJsonRaw | Test-Json -Schema (Invoke-WebRequest $schemaUrl).Content)) {
+    exit 1
 }
 
-$filelist = @($mod)
-
-$cover = "./" + $modJson.coverImage
-if ((-not ($cover -eq "./")) -and (Test-Path $cover)) {
-    $filelist += , $cover
+$files = @('./mod.json', $manifest.coverImage)
+foreach ($file in $manifest.modFiles + $manifest.lateModFiles + $manifest.libraryFiles) {
+    $files += if (Test-Path "./build/$file") { "./build/$file" } else { "./extern/libs/$file" }
 }
-
-foreach ($mod in $modJson.modFiles) {
-    $path = "./build/" + $mod
-    if (-not (Test-Path $path)) {
-        $path = "./extern/libs/" + $mod
-    }
-    $filelist += $path
-}
-
-foreach ($mod in $modJson.lateModFiles) {
-    $path = "./build/" + $mod
-    if (-not (Test-Path $path)) {
-        $path = "./extern/libs/" + $mod
-    }
-    $filelist += $path
-}
-
-foreach ($lib in $modJson.libraryFiles) {
-    $path = "./extern/libs/" + $lib
-    if (-not (Test-Path $path)) {
-        $path = "./build/" + $lib
-    }
-    $filelist += $path
-}
-
-$zip = $qmodName + ".zip"
-$qmod = $qmodName + ".qmod"
-
-if ((-not ($clean.IsPresent)) -and (Test-Path $qmod)) {
-    Write-Output "Making Clean Qmod"
-    Move-Item $qmod $zip -Force
-}
-
-Compress-Archive -Path $filelist -DestinationPath $zip -Update
-Move-Item $zip $qmod -Force
+Compress-Archive -LiteralPath $files -DestinationPath "$qmodName.zip" -Force
+Move-Item -LiteralPath "$qmodName.zip" -Destination "$qmodName.qmod" -Force

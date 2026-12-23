@@ -1,9 +1,9 @@
 #include "Util/SongUtil.hpp"
 
-#include "bsml/shared/BSML-Lite/Creation/Image.hpp"
+#include "bsml/BSML-Lite/Creation/Image.hpp"
 #include "DataHolder.hpp"
 #include "logging.hpp"
-#include "songcore/shared/SongLoader/CustomBeatmapLevel.hpp"
+#include "songcore/SongLoader/CustomBeatmapLevel.hpp"
 #include "Util/TextUtil.hpp"
 
 using namespace SongDetailsCache;

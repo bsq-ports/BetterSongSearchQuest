@@ -2,9 +2,9 @@
 
 #include <string>
 
-#include "song-details/shared/Data/MapCharacteristic.hpp"
-#include "song-details/shared/Data/MapDifficulty.hpp"
-#include "song-details/shared/Data/Song.hpp"
+#include "song-details/Data/MapCharacteristic.hpp"
+#include "song-details/Data/MapDifficulty.hpp"
+#include "song-details/Data/Song.hpp"
 
 namespace BetterSongSearch::Util {
     std::string SortToString(int sortMode);

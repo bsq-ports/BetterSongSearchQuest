@@ -2,7 +2,7 @@
 
 Android IL2CPP / Scotland2 mod, ID `BetterSongSearch`. Follow the parent
 [workspace guidance](../AGENTS.md); this file covers BSS-specific entry points
-and mistakes to avoid. Read target/toolchain versions from `qpm.json`,
+and mistakes to avoid. Read target/toolchain versions from `qpm2.json`,
 `mod.template.json` and `CMakeLists.txt`, rather than copying historical versions.
 
 ## Where to work
@@ -61,9 +61,9 @@ source/build checks alone cannot establish GC safety.
 
 ## Dependencies
 
-- Preserve `^x.y.z` dependency ranges in `qpm.json` and QMOD requirements.
+- Preserve `^x.y.z` dependency ranges in `qpm2.json` and QMOD requirements.
   **Do not replace `^` with `=`** to match the local cache or resolved build.
-- Let QPM manage `qpm.shared.json`. A concrete resolved version is not a dependency
+- Let QPM manage `qpm2.shared.json`. A concrete resolved version is not a dependency
   range; do not rewrite it into a range or manually pin generated requirements.
 - Change dependency versions or target metadata only when the task requires it.
   Verify `extern/` wiring before assuming a sibling library checkout is used.
@@ -74,7 +74,7 @@ Run from this repository's root:
 
 | Task | Command |
 | --- | --- |
-| Restore dependencies | `qpm restore` |
+| Restore dependencies | `qpm2 restore` |
 | Debug build | `pwsh ./build.ps1` |
 | Release build | `pwsh ./build.ps1 -release` |
 | Release QMOD | `pwsh ./createqmod.ps1 BetterSongSearch -release` |
@@ -83,14 +83,13 @@ Run from this repository's root:
 
 - Add `-clean` only when needed: it deletes `build/`, including diagnostics stored
   there. Preserve needed evidence first.
-- `createqmod.ps1` builds, generates `mod.json` with `qpm qmod manifest`, validates
-  its schema and creates `BetterSongSearch.qmod`. Manifest generation alone does
-  not build or package. `qpm s qmod` uses the script's default debug build.
+- `createqmod.ps1` builds, generates `mod.json` with `qpm2 qmod manifest`, validates
+  its schema and creates `BetterSongSearch.qmod`. Use `qpm2 s qmod` for release
+  packages so the template's AI and funding fields survive QPM2 serialization.
 - Edit `mod.template.json` and QPM metadata, not generated `mod.json`. Keep
   `libBetterSongSearch.so` in `lateModFiles` and preserve the mod ID.
 - Verify the QMOD opens, contains all manifest-listed files and no stale entries,
   and its library matches `build/libBetterSongSearch.so` by bytes or SHA-256.
-  Check the intended package/game versions and dependency ranges. The script
-  updates an existing archive, so removed payloads can otherwise linger.
+  Check the intended package/game versions and dependency ranges.
 - Report build/package checks separately from device validation. Packaging does
   not install the mod or demonstrate runtime behavior.

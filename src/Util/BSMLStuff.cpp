@@ -1,6 +1,6 @@
 #include "Util/BSMLStuff.hpp"
 
-#include "custom-types/shared/coroutine.hpp"
+#include "custom-types/coroutine.hpp"
 #include "HMUI/CurvedTextMeshPro.hpp"
 #include "HMUI/CustomFormatRangeValuesSlider.hpp"
 #include "HMUI/ScrollView.hpp"

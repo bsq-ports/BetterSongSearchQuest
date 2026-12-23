@@ -1,0 +1,245 @@
+{
+  "$schema": "https://raw.githubusercontent.com/QuestPackageManager/QPM.Package/refs/heads/main/qpm.shared.schema.json",
+  "config": {
+    "configVersion": "2.0.0",
+    "id": "BetterSongSearch",
+    "version": "2.3.4",
+    "additionalData": {
+      "description": "",
+      "author": "",
+      "license": "",
+      "url": "https://github.com/bsq-ports/BetterSongSearchQuest"
+    },
+    "workspace": {
+      "scripts": {
+        "build": [
+          "cmake -G Ninja -DCMAKE_BUILD_TYPE=Release -S . -B build",
+          "cmake --build build --parallel 6"
+        ],
+        "qmod": [
+          "pwsh ./createqmod.ps1 BetterSongSearch -release"
+        ]
+      },
+      "ndk": "^30.0.16248370",
+      "outBinaries": [
+        "build/libBetterSongSearch.so"
+      ],
+      "toolchainOut": "toolchain.json",
+      "cmake": true
+    },
+    "qmod": {
+      "output": "BetterSongSearch.qmod",
+      "template": "mod.template.json",
+      "searchDirs": [
+        "./build",
+        "./extern/libs"
+      ],
+      "includeFiles": [],
+      "id": "BetterSongSearch"
+    },
+    "dependencies": {
+      "fmt": {
+        "versionRange": "^12.2.1",
+        "qmod": "none"
+      },
+      "custom-types": {
+        "versionRange": "^1.1.0",
+        "qmod": "required"
+      },
+      "paper2_scotland2": {
+        "versionRange": "^4.8.1",
+        "qmod": "required"
+      },
+      "flamingo": {
+        "versionRange": "^1.3.3",
+        "qmod": "required"
+      },
+      "songcore": {
+        "versionRange": "^1.4.0",
+        "qmod": "required"
+      },
+      "beatsaverplusplus": {
+        "versionRange": "^0.3.0",
+        "qmod": "required"
+      },
+      "beatsaber-hook": {
+        "versionRange": "^10.0.0",
+        "qmod": "required"
+      },
+      "reflectcpp": {
+        "versionRange": "^0.27.1",
+        "qmod": "required"
+      },
+      "bsml": {
+        "versionRange": "^0.7.0",
+        "qmod": "required"
+      },
+      "bs-cordl": {
+        "versionRange": "^4700.0.0",
+        "qmod": "none"
+      },
+      "song-details": {
+        "versionRange": "^2.0.0",
+        "qmod": "required"
+      },
+      "web-utils": {
+        "versionRange": "^1.0.0",
+        "qmod": "required"
+      }
+    },
+    "devDependencies": {
+      "config-utils": {
+        "versionRange": "^3.2.0",
+        "qmod": "none"
+      },
+      "scotland2": {
+        "versionRange": "^0.1.10",
+        "qmod": "none"
+      }
+    },
+    "dependenciesDirectory": "extern",
+    "sharedDirectory": "shared"
+  },
+  "restoredDependencies": {
+    "reflectcpp": {
+      "restoredVersion": "0.27.1",
+      "qpkgChecksum": "57472f1f3248042b2fd6afdd7dbe19a59f22612fa5e2c6c3f09d053edb27665b",
+      "restoredBinaries": [
+        "build/libreflectcpp.so"
+      ],
+      "restoredEnv": {}
+    },
+    "libcurl": {
+      "restoredVersion": "8.23.0",
+      "qpkgChecksum": "b39f6f8468b9e51d8098c57b04c00c9a9a8c921a137052eb7ceaf1f33357a40e",
+      "restoredBinaries": [
+        "build/libcurl.so"
+      ],
+      "restoredEnv": {}
+    },
+    "beatsaverplusplus": {
+      "restoredVersion": "0.3.0",
+      "qpkgChecksum": "37e65d7956c3024454e86aeb644bb793ba3fefecb90a917d31381c3f0cce8528",
+      "restoredBinaries": [
+        "build/libbeatsaverplusplus.so"
+      ],
+      "restoredEnv": {}
+    },
+    "bsml": {
+      "restoredVersion": "0.7.0",
+      "qpkgChecksum": "4120405b361be0a89f6c89cc27af49eda55ef4a63a9d456f5d60fd88b47a93aa",
+      "restoredBinaries": [
+        "build/libbsml.so"
+      ],
+      "restoredEnv": {}
+    },
+    "paper2_scotland2": {
+      "restoredVersion": "4.8.1",
+      "qpkgChecksum": "da6439e3f0f09384cdcf95ee5329ad990ae8d0f96b0e661b093231a955b21f75",
+      "restoredBinaries": [
+        "build/arm64-v8a/libpaper2_scotland2.so"
+      ],
+      "restoredEnv": {}
+    },
+    "tinyxml2": {
+      "restoredVersion": "10.0.0",
+      "qpkgChecksum": "809b7c2501da57bc0a400154dfac65b4355fe310f4893490abbafa898e97265e",
+      "restoredBinaries": [
+        "build/libtinyxml2.so"
+      ],
+      "restoredEnv": {}
+    },
+    "beatsaber-hook": {
+      "restoredVersion": "10.0.0",
+      "qpkgChecksum": "8044cb3c1bac4959443e696d618f9974a2e42aecc4f5d663ec4c275b2d69b532",
+      "restoredBinaries": [
+        "build/libbeatsaber-hook.so"
+      ],
+      "restoredEnv": {}
+    },
+    "lapiz": {
+      "restoredVersion": "0.4.0",
+      "qpkgChecksum": "b2a35a553fead05b1de719462348a1681db9c5ae7002deba3a00741be8d94ed3",
+      "restoredBinaries": [
+        "build/liblapiz.so"
+      ],
+      "restoredEnv": {}
+    },
+    "bs-cordl": {
+      "restoredVersion": "4700.0.0",
+      "qpkgChecksum": "e232563822580a2a8d4ff6f665acfb5657ceaafc8c1641e12a4a6abd469f7e2a",
+      "restoredBinaries": [],
+      "restoredEnv": {
+        "QMOD_GAME_VERSION": "1.47.0_38915",
+        "QMOD_GAME_ID": "com.beatgames.beatsaber"
+      }
+    },
+    "config-utils": {
+      "restoredVersion": "3.2.0",
+      "qpkgChecksum": "750ea838a7d9e4b63898708510ec93e52cbda0fa7ba855e2d72d6c8b6353aee1",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "song-details": {
+      "restoredVersion": "2.0.0",
+      "qpkgChecksum": "4f656a1a2a7e6ed284bbaef76daa6d65a81ce1af3b90388d6b74f59b1e89246e",
+      "restoredBinaries": [
+        "build/libsongdetails.so"
+      ],
+      "restoredEnv": {}
+    },
+    "fmt": {
+      "restoredVersion": "12.2.1",
+      "qpkgChecksum": "918012cba1ed2c388ffab91a7bf66e101d0afea8581f0aad9d971097f4217e7d",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "scotland2": {
+      "restoredVersion": "0.1.10",
+      "qpkgChecksum": "3588cd163e5cf7c6dd00e2a09d314fe0fd91f1224c47c27d79a5a7ba636804dd",
+      "restoredBinaries": [
+        "build/libsl2.so"
+      ],
+      "restoredEnv": {}
+    },
+    "songcore": {
+      "restoredVersion": "1.4.0",
+      "qpkgChecksum": "c08fb5ad172900648e3a765535e4272541dc5efe0c6a60e72e7f7e4bf926b415",
+      "restoredBinaries": [
+        "build/libsongcore.so"
+      ],
+      "restoredEnv": {}
+    },
+    "libil2cpp": {
+      "restoredVersion": "39.0.1",
+      "qpkgChecksum": "d842433f7b4674588bbb10cd269914390b2c2baa4d99e99d0cb2133e997305df",
+      "restoredBinaries": [],
+      "restoredEnv": {}
+    },
+    "custom-types": {
+      "restoredVersion": "1.1.0",
+      "qpkgChecksum": "8f71f446e09d9f32e8721564c63aabf7736508de3221bfdc776d6894c47f3614",
+      "restoredBinaries": [
+        "build/libcustom-types.so"
+      ],
+      "restoredEnv": {}
+    },
+    "web-utils": {
+      "restoredVersion": "1.0.0",
+      "qpkgChecksum": "d9e07879a842c5d02695f0ccc21b1c4e5de3c285da923dec1e180e5144d8c138",
+      "restoredBinaries": [
+        "build/libweb-utils.so"
+      ],
+      "restoredEnv": {}
+    },
+    "flamingo": {
+      "restoredVersion": "1.3.3",
+      "qpkgChecksum": "0e0e706fd3130af5930d04a264289c05ad3dde14d8a75d63de8b7d3e31f02eac",
+      "restoredBinaries": [
+        "build/libflamingo.so"
+      ],
+      "restoredEnv": {}
+    }
+  },
+  "env": {}
+}

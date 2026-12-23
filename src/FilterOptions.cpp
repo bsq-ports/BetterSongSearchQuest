@@ -6,7 +6,7 @@
 #include "DataHolder.hpp"
 #include "logging.hpp"
 #include "main.hpp"
-#include "reflectcpp/include/rfl/enums.hpp"
+#include "rfl/enums.hpp"
 #include "Util/TextUtil.hpp"
 
 using namespace rapidjson;

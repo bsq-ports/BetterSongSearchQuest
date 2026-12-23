@@ -4,7 +4,7 @@
 #include <vector>
 
 #include "PluginConfig.hpp"
-#include "rapidjson-macros/shared/macros.hpp"
+#include "rapidjson-macros/macros.hpp"
 
 namespace BetterSongSearch {
     DECLARE_JSON_STRUCT(FilterProfile) {

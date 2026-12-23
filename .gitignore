@@ -55,3 +55,9 @@ extern.cmake
 qpm_defines.cmake
 node_modules
 .cache/
+
+# QPM2
+qpm.settings.json
+toolchain.json
+*.qpkg
+!cmake/qpm-toolchain.cmake
