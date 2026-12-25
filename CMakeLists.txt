@@ -28,24 +28,13 @@ set(ANDROID_USE_LEGACY_TOOLCHAIN_FILE OFF)
 project(${COMPILE_ID})
 include(cmake/qpm-toolchain.cmake)
 
-# RapidjsonMacros is not on the QPM2 registry. Use its preset serialization
-# headers with the RapidJSON already provided by beatsaber-hook.
-include(FetchContent)
-FetchContent_Declare(rapidjson_macros
-    URL https://codeload.github.com/Metalit/RapidjsonMacros/tar.gz/67f250b2cc3bdfc116ce63e7c0f2d92fea4e40e7
-    URL_HASH SHA256=bd53de558e676fe3bda0a49583715589524600f73d3db2cba539cb6bbece125d
-    SOURCE_SUBDIR shared)
-FetchContent_MakeAvailable(rapidjson_macros)
-file(COPY "${rapidjson_macros_SOURCE_DIR}/shared/" DESTINATION "${CMAKE_CURRENT_BINARY_DIR}/include/rapidjson-macros"
-     FILES_MATCHING PATTERN "*.hpp")
-
 set(CMAKE_CXX_STANDARD 26)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
 set(CMAKE_EXPORT_COMPILE_COMMANDS TRUE)
 file(GLOB_RECURSE sources CONFIGURE_DEPENDS "src/*.cpp" "src/*.c")
 add_library(${COMPILE_ID} SHARED ${sources})
-target_include_directories(${COMPILE_ID} PRIVATE . src include shared "${CMAKE_CURRENT_BINARY_DIR}/include")
+target_include_directories(${COMPILE_ID} PRIVATE . src include shared)
 target_compile_options(${COMPILE_ID} PRIVATE -O3 -fvisibility=hidden
     "$<$<COMPILE_LANGUAGE:CXX>:-frtti;-fexceptions>")
 target_compile_definitions(${COMPILE_ID} PRIVATE VERSION="${MOD_VERSION}" MOD_ID="${MOD_ID}")

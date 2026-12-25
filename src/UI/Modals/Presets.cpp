@@ -81,7 +81,9 @@ void Modals::Presets::AddPreset() {
         if (newPresetName == "") {
             return;
         }
-        dataHolder.filterOptions.SaveToPreset(newPresetName);
+        if (!dataHolder.filterOptions.SaveToPreset(newPresetName)) {
+            return;
+        }
 
         presets.push_back(newPresetName);
 

@@ -2,14 +2,16 @@
 
 #include <algorithm>
 #include <filesystem>
+#include <utility>
 
 #include "DataHolder.hpp"
 #include "logging.hpp"
 #include "main.hpp"
+#include "rfl/DefaultIfMissing.hpp"
 #include "rfl/enums.hpp"
+#include "rfl/json.hpp"
 #include "Util/TextUtil.hpp"
 
-using namespace rapidjson;
 using namespace UnityEngine;
 using namespace BetterSongSearch::Util;
 
@@ -156,32 +158,7 @@ void BetterSongSearch::FilterProfile::SaveToConfig() {
 }
 
 void BetterSongSearch::FilterProfile::CopyFrom(FilterProfile const& other) {
-    downloadType = other.downloadType;
-    localScoreType = other.localScoreType;
-    minLength = other.minLength;
-    maxLength = other.maxLength;
-    minNJS = other.minNJS;
-    maxNJS = other.maxNJS;
-    minNPS = other.minNPS;
-    maxNPS = other.maxNPS;
-    rankedType = other.rankedType;
-    minStars = other.minStars;
-    maxStars = other.maxStars;
-    minUploadDate = other.minUploadDate;
-    minRating = other.minRating;
-    minVotes = other.minVotes;
-    charFilter = other.charFilter;
-    difficultyFilter = other.difficultyFilter;
-    modRequirement = other.modRequirement;
-    minUploadDateInMonths = other.minUploadDateInMonths;
-    onlyCuratedMaps = other.onlyCuratedMaps;
-    onlyVerifiedMappers = other.onlyVerifiedMappers;
-    onlyV3Maps = other.onlyV3Maps;
-    mapStyleString = other.mapStyleString;
-    mapGenreString = other.mapGenreString;
-    mapGenreExcludeString = other.mapGenreExcludeString;
-    uploaders = other.uploaders;
-    uploadersBlackList = other.uploadersBlackList;
+    FilterPreset::operator=(other);
 }
 
 std::optional<BetterSongSearch::FilterProfile> BetterSongSearch::FilterProfile::LoadFromPreset(std::string presetName) {
@@ -201,7 +178,12 @@ std::optional<BetterSongSearch::FilterProfile> BetterSongSearch::FilterProfile::
 
     try {
         DEBUG("Loading preset: {}", presetName);
-        auto preset = ReadFromFile<FilterProfile>(path);
+        auto result = rfl::json::load<FilterPreset, rfl::DefaultIfMissing>(path);
+        if (!result) {
+            ERROR("Failed to load preset {}: {}", presetName, result.error().what());
+            return std::nullopt;
+        }
+        FilterProfile preset{std::move(*result)};
         preset.ValidateSelections();
         preset.PrintToDebug();
         DEBUG("Loaded preset: {}", presetName);
@@ -225,7 +207,11 @@ bool BetterSongSearch::FilterProfile::SaveToPreset(std::string presetName) const
 
     try {
         DEBUG("Saving preset: {}", presetName);
-        WriteToFile<FilterProfile>(path, *this);
+        auto result = rfl::json::save(path, static_cast<FilterPreset const&>(*this));
+        if (!result) {
+            ERROR("Failed to save preset {}: {}", presetName, result.error().what());
+            return false;
+        }
         DEBUG("Saved preset: {}", presetName);
         return true;
     } catch (...) {
@@ -359,36 +345,7 @@ bool BetterSongSearch::FilterProfile::DeletePreset(std::string presetName) {
 }
 
 bool BetterSongSearch::FilterProfile::IsEqual(BetterSongSearch::FilterProfile const& other) const {
-    // clang-format off
-    return (
-        downloadType == other.downloadType &&
-        localScoreType == other.localScoreType &&
-        minLength == other.minLength &&
-        maxLength == other.maxLength &&
-        minNJS == other.minNJS &&
-        maxNJS == other.maxNJS &&
-        minNPS == other.minNPS &&
-        maxNPS == other.maxNPS &&
-        rankedType == other.rankedType &&
-        minStars == other.minStars &&
-        maxStars == other.maxStars &&
-        minUploadDate == other.minUploadDate &&
-        minRating == other.minRating &&
-        minVotes == other.minVotes &&
-        charFilter == other.charFilter &&
-        difficultyFilter == other.difficultyFilter &&
-        modRequirement == other.modRequirement &&
-        minUploadDateInMonths == other.minUploadDateInMonths &&
-        onlyCuratedMaps == other.onlyCuratedMaps &&
-        onlyVerifiedMappers == other.onlyVerifiedMappers &&
-        onlyV3Maps == other.onlyV3Maps &&
-        uploaders == other.uploaders &&
-        uploadersBlackList == other.uploadersBlackList &&
-        mapStyleString == other.mapStyleString &&
-        mapGenreString == other.mapGenreString &&
-        mapGenreExcludeString == other.mapGenreExcludeString
-    );
-    // clang-format on
+    return FilterPreset::operator==(other);
 }
 
 void BetterSongSearch::FilterProfile::PrintToDebug() {
