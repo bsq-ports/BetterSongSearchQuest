@@ -26,11 +26,11 @@
   "dependenciesDirectory": "extern",
   "dependencies": {
     "beatsaber-hook": {
-      "versionRange": "^10.0.0",
+      "versionRange": "^10.1.0",
       "qmod": "required"
     },
     "beatsaverplusplus": {
-      "versionRange": "^0.3.0",
+      "versionRange": "^0.3.1",
       "qmod": "required"
     },
     "bs-cordl": {
@@ -38,11 +38,11 @@
       "qmod": "none"
     },
     "bsml": {
-      "versionRange": "^0.7.0",
+      "versionRange": "^0.7.1",
       "qmod": "required"
     },
     "custom-types": {
-      "versionRange": "^1.1.0",
+      "versionRange": "^1.1.1",
       "qmod": "required"
     },
     "fmt": {
@@ -50,7 +50,7 @@
       "qmod": "none"
     },
     "paper2_scotland2": {
-      "versionRange": "^4.8.1",
+      "versionRange": "^4.9.0",
       "qmod": "required"
     },
     "reflectcpp": {
@@ -58,11 +58,11 @@
       "qmod": "required"
     },
     "song-details": {
-      "versionRange": "^2.0.0",
+      "versionRange": "^2.0.1",
       "qmod": "required"
     },
     "songcore": {
-      "versionRange": "^1.4.0",
+      "versionRange": "^1.4.1",
       "qmod": "required"
     },
     "web-utils": {
@@ -70,17 +70,17 @@
       "qmod": "required"
     },
     "flamingo": {
-      "versionRange": "^1.3.3",
+      "versionRange": "^1.3.4",
       "qmod": "required"
     }
   },
   "devDependencies": {
     "scotland2": {
-      "versionRange": "^0.1.10",
+      "versionRange": "^0.2.0",
       "qmod": "none"
     },
     "config-utils": {
-      "versionRange": "^3.2.0",
+      "versionRange": "^3.2.1",
       "qmod": "none"
     }
   },

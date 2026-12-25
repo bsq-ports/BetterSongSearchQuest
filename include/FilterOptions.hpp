@@ -1,49 +1,53 @@
 #pragma once
 
+#include <optional>
+#include <string>
 #include <tuple>
 #include <vector>
 
 #include "PluginConfig.hpp"
-#include "rapidjson-macros/macros.hpp"
 
 namespace BetterSongSearch {
-    DECLARE_JSON_STRUCT(FilterProfile) {
-        VALUE_DEFAULT(int, downloadType, (int) FilterTypes::DownloadFilter::All);
-        VALUE_DEFAULT(int, localScoreType, (int) FilterTypes::LocalScoreFilter::All);
-        VALUE_DEFAULT(int, rankedType, (int) FilterTypes::RankedFilter::ShowAll);
-        VALUE_DEFAULT(int, difficultyFilter, (int) FilterTypes::DifficultyFilter::All);
-        VALUE_DEFAULT(int, charFilter, (int) FilterTypes::CharFilter::All);
-        VALUE_DEFAULT(int, modRequirement, (int) FilterTypes::Requirement::Any);
+    // Keep the on-disk field names and numeric selection IDs stable.
+    struct FilterPreset {
+        int downloadType = static_cast<int>(FilterTypes::DownloadFilter::All);
+        int localScoreType = static_cast<int>(FilterTypes::LocalScoreFilter::All);
+        int rankedType = static_cast<int>(FilterTypes::RankedFilter::ShowAll);
+        int difficultyFilter = static_cast<int>(FilterTypes::DifficultyFilter::All);
+        int charFilter = static_cast<int>(FilterTypes::CharFilter::All);
+        int modRequirement = static_cast<int>(FilterTypes::Requirement::Any);
 
-        VALUE_DEFAULT(float, minLength, 0);
-        VALUE_DEFAULT(float, maxLength, 900);
-        VALUE_DEFAULT(float, minNJS, 0);
-        VALUE_DEFAULT(float, maxNJS, NJS_FILTER_MAX);
-        VALUE_DEFAULT(float, minNPS, 0);
-        VALUE_DEFAULT(float, maxNPS, NPS_FILTER_MAX);
+        float minLength = 0;
+        float maxLength = 900;
+        float minNJS = 0;
+        float maxNJS = NJS_FILTER_MAX;
+        float minNPS = 0;
+        float maxNPS = NPS_FILTER_MAX;
 
-        VALUE_DEFAULT(float, minStars, 0);
-        VALUE_DEFAULT(float, maxStars, STAR_FILTER_MAX);
-        VALUE_DEFAULT(int, minUploadDate, BEATSAVER_EPOCH);
-        VALUE_DEFAULT(int, minUploadDateInMonths, 0);
-        VALUE_DEFAULT(float, minRating, 0);
-        VALUE_DEFAULT(int, minVotes, 0);
+        float minStars = 0;
+        float maxStars = STAR_FILTER_MAX;
+        int minUploadDate = BEATSAVER_EPOCH;
+        int minUploadDateInMonths = 0;
+        float minRating = 0;
+        int minVotes = 0;
 
-        VECTOR_DEFAULT(std::string, uploaders, {});
-        VALUE_DEFAULT(bool, uploadersBlackList, false);
+        std::vector<std::string> uploaders;
+        bool uploadersBlackList = false;
 
-        VALUE_DEFAULT(bool, onlyCuratedMaps, false);
-        VALUE_DEFAULT(bool, onlyVerifiedMappers, false);
-        VALUE_DEFAULT(bool, onlyV3Maps, false);
+        bool onlyCuratedMaps = false;
+        bool onlyVerifiedMappers = false;
+        bool onlyV3Maps = false;
 
-        VALUE_DEFAULT(std::string, mapStyleString, "All");
-        VALUE_DEFAULT(std::string, mapGenreString, "");
-        VALUE_DEFAULT(std::string, mapGenreExcludeString, "");
+        std::string mapStyleString = "All";
+        std::string mapGenreString = "";
+        std::string mapGenreExcludeString = "";
 
-       public:
+        bool operator==(FilterPreset const&) const = default;
+    };
+
+    struct FilterProfile : FilterPreset {
         bool IsEqual(FilterProfile const& other) const;
 
-        // Because RapidJSON does not support enums... we have to make methods to convert them to/from int
         FilterTypes::DownloadFilter getDownloadType() {
             return (FilterTypes::DownloadFilter) downloadType;
         };
